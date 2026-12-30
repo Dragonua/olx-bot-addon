@@ -1,0 +1,23 @@
+name: "LLM Council Worker"
+version: "0.1.0"
+slug: llm_council
+description: "Рада ШІ для AI Bridge: бере задачі worker:council і повертає зведену відповідь кількох безкоштовних моделей OpenRouter."
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+options:
+  bridge_url: "https://ai-bridge-production-ccea.up.railway.app"
+  bridge_token: ""
+  openrouter_api_key: ""
+  council_models: "nvidia/nemotron-3-ultra-550b-a55b:free,particle-ai/particle-1:free,recursive/flint-v1.1:free,nvidia/nemotron-3.5-super-vl:free"
+  chairman_model: "nvidia/nemotron-3-ultra-550b-a55b:free"
+  poll_seconds: 20
+  request_timeout: 240
+schema:
+  bridge_url: url
+  bridge_token: password
+  openrouter_api_key: password
+  council_models: str
+  chairman_model: str
+  poll_seconds: int(5,600)
+  request_timeout: int(30,600)
